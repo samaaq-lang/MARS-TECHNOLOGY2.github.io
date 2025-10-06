@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drones para Recolectar Basura en Marte - Proyecto Innovador</title>
+    <!-- Google Fonts para tipografía profesional -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- Bootstrap CDN para diseño responsive y moderno -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- AOS para animaciones suaves on-scroll -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+#mars-tech-2 {
+    background-image: url('Imagen de WhatsApp 2025-10-05 a las 10.49.33_4cc71ecc.jpg'); /* Cambia la imagen si quieres */
+}
+
+@media (max-width: 992px) {
+    #mars-tech, #mars-tech-2 {
+        max-width: 100%;
+    }
+}
+</style>
+
+    <style>
+        
+        :root {
+            --primary-color: #0d47a1; /* Azul espacial */
+            --secondary-color: #ff6b35; /* Naranja marciano */
+            --accent-color: #ffffff;
+            --space-bg: #000011; /* Negro espacial sutil */
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-image: url('marte fondo.jpg'); /* Imagen de espacio estrellado de Unsplash */
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: var(--accent-color);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 17, 0.4); /* Overlay sutil para legibilidad, como niebla espacial */
+            z-index: -1;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Orbitron', monospace;
+            font-weight: 700;
+        }
+
+        /* Hero Section - Fondo con imagen de Marte */
+        .hero {
+            background: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') no-repeat center center/cover; /* Imagen de Marte */
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            color: white;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6); /* Overlay para contraste */
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(255, 107, 53, 0.8);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            font-weight: 300;
+        }
+
+        /* Navbar - Adaptado al fondo espacial */
+        .navbar {
+            background: rgba(0, 0, 0, 0.8) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .navbar-brand {
+            font-family: 'Orbitron', monospace;
+            font-weight: 900;
+            color: var(--secondary-color) !important;
+        }
+
+        .nav-link {
+            color: white !important;
+            font-weight: 400;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--secondary-color) !important;
+        }
+
+        /* Secciones - Fondos semi-transparentes para legibilidad sobre espacio */
+        .section {
+            padding: 80px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-dark {
+            background: rgba(0, 0, 0, 0.7); /* Más oscuro para contraste */
+            backdrop-filter: blur(5px);
+        }
+
+        .card {
+            background: rgba(0, 0, 0, 0.6); /* Fondo negro semi-transparente para encajar con espacio */
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+            color: white;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            border-color: var(--secondary-color);
+        }
+
+        .card-img-top {
+            height: 250px;
+            object-fit: cover;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--secondary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 20px;
+        }
+
+        /* Imágenes de Marte/Espacio - Solo estas, centradas y prominentes */
+        .mars-image {
+            width: 100%;
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease;
+            margin: 20px auto;
+            display: block;
+        }
+
+        .mars-image:hover {
+            transform: scale(1.02);
+        }
+
+        #mars-hero {
+            background-image: url('fondo.jpg'); /* Superficie de Marte */
+        }
+
+        #mars-tech {
+            background-image: url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80'); /* Paisaje marciano */
+        }
+
+        #mars-future {
+            background-image: url('ULTIMO RICARDO.jpg'); /* Marte desde órbita, con espacio */
+        }
+
+        /* Animaciones CSS */
+        @keyframes glow {
+            from { text-shadow: 0 0 10px var(--secondary-color), 0 0 20px var(--secondary-color); }
+            to { text-shadow: 0 0 20px var(--secondary-color), 0 0 30px var(--secondary-color), 0 0 40px var(--secondary-color); }
+        }
+
+        /* Partículas de estrellas - Más sutiles para no sobrecargar la imagen de fondo */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 4s infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero p { font-size: 1.2rem; }
+            .mars-image { height: 250px; }
+            body::before { background: rgba(0, 0, 17, 0.6); } /* Más overlay en móvil para legibilidad */
+        }
+    </style>
+</head>
+<body>
+    <!-- Partículas de estrellas para fondo dinámico (sutiles) -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">Drones Marte</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">
+Start</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">Project</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#how">
+How It Works</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#benefits">Benefits</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 data-aos="fade-down">-MARS-TECHNOLOGY</h1>
+            <p data-aos="fade-up" data-aos-delay="200">An innovative project that cleans the red planet with autonomous and sustainable technology.</p>
+            <a href="#about" class="btn btn-outline-light btn-lg mt-4" data-aos="zoom-in" data-aos-delay="400">Discover More</a>
+        </div>
+    </section>
+
+
+      <!-- Sección: Cómo se hizo el proyecto -->
+<!-- 🔹 Sección: Cómo se hizo el proyecto -->
+<section id="process" class="section section-dark">
+  <div class="container">
+
+    <!-- 🔸 FILA: TEXTO + IMAGEN -->
+    <div class="row align-items-center" data-aos="fade-up">
+      
+      <!-- 🔹 COLUMNA IZQUIERDA: TEXTO -->
+      <div class="col-lg-7">
+        <h2 class="mb-4 text-center">How the Project Was Made</h2>
+        <p class="lead" style="text-align: justify;">
+          The development of this project began with the idea of ​​taking advantage of robotics and artificial intelligence 
+          to keep Mars clean and sustainable. The team designed drones capable of detecting, collecting, and processing 
+          Martian debris autonomously. Simulations in virtual environments and tests with prototypes were conducted, 
+          equipped with LIDAR sensors, thermal cameras, and solar power systems.
+        </p>
+
+        <p class="lead" style="text-align: justify;">
+          This process combined innovation, engineering and ecological vision to create a technology adapted 
+          to the extreme conditions of the red planet. In addition, the drone's design was inspired by a Peruvian bird called 
+          <strong>the buzzard (Gallinazo)</strong>, a symbol of cleanliness and adaptation. The drone's body was created 
+          from this idea, with a structure of <strong>carbon fiber</strong> to make it lighter, 
+          <strong>shock-absorbing legs</strong> which facilitate landing, and 
+          <strong>great strength</strong> to operate in Martian conditions.
+        </p>
+      </div>
+
+      <!-- 🔹 COLUMNA DERECHA: IMAGEN -->
+      <div class="col-lg-5 text-center" data-aos="fade-left">
+        <img src="GALLINASO.jpg" 
+             alt="Drone project process" 
+             class="img-fluid rounded shadow-lg" 
+             style="max-width: 100%; height: 450px; object-fit: cover; border-radius: 15px;">
+        <p style="margin-top: 10px; font-style: italic; color: #ccc;">
+          Prototype inspired by the Gallinazo bird.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+    <!-- Sobre el Proyecto -->
+    <section id="about" class="section section-dark">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <h2 class="mb-4">Introduction to the Project</h2>
+                    <p class="lead">In recent decades, space exploration has advanced by leaps and bounds, driving the development of increasingly sophisticated technologies. However, this progress has also created a new problem: the accumulation of space debris from satellites, probes, and remnants of previous missions. In this context, the innovative idea of ​​using drones on Mars equipped with space debris collection and recycling systems has emerged.</p>
+                    <p>Developed with cutting-edge technology, this autonomous system reduces environmental impact and promotes a litter-free environment..</p>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="mars-image" id="mars-hero"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cómo Funciona -->
+    <section id="how" class="section">
+        <div class="container">
+            <h2 class="text-center mb-5" data-aos="fade-up">HOW IT WORKS</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card text-center">
+                        <div class="feature-icon">🛰️</div>
+                        <div class="card-body">
+                            <h5 class="card-title">
+Autonomous Detection</h5>
+                            <p class="card-text">Lidar sensors and AI cameras identify debris in real time on the Martian surface..</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card text-center">
+                        <div class="feature-icon">🤖</div>
+                        <div class="card-body">
+                            <h5 class="card-title">Efficient Collection</h5>
+                            <p class="card-text">Robotic arms collect objects without damaging the terrain, using solar power for extended operations.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card text-center">
+                        <div class="feature-icon">🚀</div>
+                        <div class="card-body">
+                            <h5 class="card-title">Transportation and Recycling</h5>
+                            <p class="card-text">Drones transport waste to processing stations for recycling or safe disposal.</p>
+                        </div>
+                    </div>
+                </div>
+           </div>
+        <div class="text-center mt-5" data-aos="zoom-in">
+  <div style="
+      display: flex; 
+      justify-content: center; 
+      align-items: center; 
+      gap: 40px; 
+      flex-wrap: nowrap; 
+      overflow-x: auto; 
+      padding: 20px;
+  ">
+
+    <!-- 🔹 Video 1 -->
+            <video autoplay muted loop playsinline 
+           style="width: 400px; height: 400px; object-fit: cover; border-radius: 15px;">
+             <source src="dron 1.mp4" type="video/mp4">
+              Tu navegador no soporta videos HTML5.
+            </video>
+
+         <!-- 🔹 Video 2 -->
+         <video autoplay muted loop playsinline 
+           style="width: 400px; height: 400px; object-fit: cover; border-radius: 15px;">
+         <source src="dron 2.mp4" type="video/mp4">
+          Tu navegador no soporta videos HTML5.
+          </video>
+
+            <!-- 🔹 Video 3 -->
+            <video autoplay muted loop playsinline 
+             style="width: 400px; height: 400px; object-fit: cover; border-radius: 15px;">
+            <source src="3 DRON.mp4" type="video/mp4">
+             Tu navegador no soporta videos HTML5.
+    </video>
+
+  </div>
+</div>
+
+
+</div>
+
+</div>
+
+        </div>
+    </section>
+
+    <!-- Beneficios -->
+    <section id="benefits" class="section section-dark">
+        <div class="container">
+            <h2 class="text-center mb-5" data-aos="fade-up">Project Benefits</h2>
+            <div class="row">
+                <div class="col-lg-8 mx-auto" data-aos="fade-up">
+                    <p class="lead text-center">
+This system not only cleans Mars, but also sets a standard for space sustainability. It reduces risks for future missions, minimizes pollution, and could be expanded to other celestial bodies..</p>
+                    <ul class="list-unstyled">
+                        <li class="mb-3">• Sustainability: Preserve the Martian environment for future generations.</li>
+                        <li class="mb-3">• Efficiency: 24/7 autonomous operations without human intervention.</li>
+                        <li class="mb-3">• Innovation: Integrating AI and robotics for a global impact in space exploration.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center mt-5" data-aos="fade-up" data-aos-delay="200">
+                <div class="mars-image mx-auto" id="mars-future" style="max-width: 350px;"></div>
+            </div>
+        </div>
+      
+
+    <!-- Galería de imágenes del proceso -->
+    <!-- Galería de imágenes del proceso -->
+
+     <section id="benefits" class="section section-dark">
+        <div class="container">
+            <h2 class="text-center mb-5" data-aos="fade-up">EVIDENCE</h2>
+<div class="row justify-content-center" data-aos="zoom-in" style="gap: 30px;">
+  <div class="col-md-3 d-flex justify-content-center">
+    <img src="REU.jpg" alt="DRONE PROTOTYPES"
+         class="rounded shadow-lg"
+         style="width: 350px; height: 350px; object-fit: cover;">
+  </div>
+
+  <div class="col-md-3 d-flex justify-content-center">
+    <img src="LAPTOP.jpg" alt="HTML CODE"
+         class="rounded shadow-lg"
+         style="width: 350px; height: 350px; object-fit: cover;">
+  </div>
+
+  <div class="col-md-3 d-flex justify-content-center">
+    <img src="INTEGRANTES.jpg" alt="MEMBERS"
+         class="rounded shadow-lg"
+         style="width: 350px; height: 350px; object-fit: cover;">
+  </div>
+</div>
+
+  </div>
+</section>
+
+    </section>
+
+    <!-- Contacto (simple) -->
+    <section id="contact" class="section">
+        <div class="container">
+            <h2 class="text-center mb-5" data-aos="fade-up">Contact</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-6" data-aos="zoom-in">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <h5>Join the Project!</h5>
+                            <p>
+Send us your ideas or collaborations to: 982 109 789 <a href="mailto:@nassaspaceapps.com" class="text-white">info@nassaspaceapps.com</a></p>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p class="mb-0">&copy; 2025 Proyecto Drones para Recolectar Basura en Marte. Desarrollado con pasión por la innovación espacial.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Inicializar AOS para animaciones
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Smooth scroll para navbar
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Generar estrellas animadas (menos partículas para no sobrecargar con la imagen de fondo)
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 50; i++) { // Reducido a 50 para sutileza
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = star.style.height = (Math.random() * 2 + 1) + 'px';
+                star.style.animationDelay = Math.random() * 4 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+        createStars();
+
+        // Efecto parallax simple en hero (adaptado al fondo fijo)
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.3}px)`; // Más sutil
+            }
+        });
+
+
+
+        
+    </script>
+</body>
+</html>
